@@ -477,19 +477,6 @@ export const RPClassLogger = () => {
                   </div>
                 </div>
 
-                {/* Dynamic Claim Preview */}
-                {(() => {
-                  const targetCrs = courses.find(c => c.id === formData.course_id);
-                  const wageRate = Number(targetCrs?.default_rp_remuneration_per_class || 800);
-                  const taVal = Math.max(0, Number(formData.travel_allowance) || 0);
-                  return (
-                    <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '0.45rem 0.75rem', marginBottom: '0.75rem', fontSize: '0.8rem', color: '#166534', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span>Session Wage: <strong>₹{wageRate}</strong> {taVal > 0 ? `+ TA: ₹${taVal}` : ''}</span>
-                      <strong style={{ fontSize: '0.88rem', color: '#15803d' }}>Total Claim: ₹{wageRate + taVal}</strong>
-                    </div>
-                  );
-                })()}
-
                 <div className="form-group">
                   <label className="form-label">Syllabus / Chapter Covered <span className="required">*</span></label>
                   <textarea
@@ -659,19 +646,6 @@ export const RPClassLogger = () => {
                     />
                   </div>
                 </div>
-
-                {/* Dynamic Claim Preview */}
-                {(() => {
-                  const targetCrs = courses.find(c => c.id === editFormData.course_id);
-                  const wageRate = Number(targetCrs?.default_rp_remuneration_per_class || 800);
-                  const taVal = Math.max(0, Number(editFormData.travel_allowance) || 0);
-                  return (
-                    <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '0.45rem 0.75rem', marginBottom: '0.75rem', fontSize: '0.8rem', color: '#166534', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span>Session Wage: <strong>₹{wageRate}</strong> {taVal > 0 ? `+ TA: ₹${taVal}` : ''}</span>
-                      <strong style={{ fontSize: '0.88rem', color: '#15803d' }}>Total Claim: ₹{wageRate + taVal}</strong>
-                    </div>
-                  );
-                })()}
 
                 <div className="form-group">
                   <label className="form-label">Syllabus / Chapter Covered <span className="required">*</span></label>
