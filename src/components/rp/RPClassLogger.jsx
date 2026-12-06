@@ -8,8 +8,8 @@ export const RPClassLogger = () => {
   const [editingLog, setEditingLog] = useState(null);
   const [filterMonth, setFilterMonth] = useState('ALL');
 
-  const activeCourses = courses.filter(c => c.status !== 'COMPLETED');
-  const initialCourseId = activeCourses[0]?.id || courses[0]?.id || '';
+  const activeCourses = courses.filter(c => c.status !== 'COMPLETED' && c.category === 'MAHALLU');
+  const initialCourseId = activeCourses[0]?.id || '';
   const initialCentresForCourse = centres.filter(c => {
     if (!initialCourseId) return false;
     if (Array.isArray(c.completed_course_ids) && c.completed_course_ids.includes(initialCourseId)) return false;
@@ -105,8 +105,12 @@ export const RPClassLogger = () => {
     });
     setShowLogModal(false);
 
-    const defaultCrsId = courses[0]?.id || '';
-    const defCentres = centres.filter(c => c.active_course_id === defaultCrsId || (Array.isArray(c.course_ids) && c.course_ids.includes(defaultCrsId)));
+    const defaultCrsId = activeCourses[0]?.id || '';
+    const defCentres = centres.filter(c => {
+      if (!defaultCrsId) return false;
+      if (Array.isArray(c.completed_course_ids) && c.completed_course_ids.includes(defaultCrsId)) return false;
+      return c.active_course_id === defaultCrsId || (Array.isArray(c.course_ids) && c.course_ids.includes(defaultCrsId));
+    });
     setFormData({
       course_id: defaultCrsId,
       centre_id: defCentres[0]?.id || '',
@@ -526,11 +530,13 @@ export const RPClassLogger = () => {
                     style={{ fontWeight: 600 }}
                   >
                     <option value="">-- Select Course --</option>
-                    {courses.map(c => (
-                      <option key={c.id} value={c.id}>
-                        {c.title} ({c.course_code}) [{c.category?.replace('_', ' ')}]
-                      </option>
-                    ))}
+                    {courses
+                      .filter(c => c.category === 'MAHALLU' || c.id === editFormData.course_id)
+                      .map(c => (
+                        <option key={c.id} value={c.id}>
+                          {c.title} ({c.course_code}) [{c.category?.replace('_', ' ')}]
+                        </option>
+                      ))}
                   </select>
                 </div>
 
